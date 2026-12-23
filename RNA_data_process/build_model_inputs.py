@@ -5,7 +5,7 @@ import argparse
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Build EquiScore atom graphs, base-level inputs, and optional views from PDB files."
+        description="Build InfoAttention atom graphs, base-level inputs, and optional views from PDB files."
     )
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--pdb", dest="pdb_path", help="Combined protein-RNA/DNA PDB file.")

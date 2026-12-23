@@ -4,7 +4,7 @@ from dgl.nn.functional import edge_softmax
 import numpy as np
 import os
 # os.path.append('../utils')
-from utils.equiscore_utils import *
+from utils.infoattention_utils import *
 
 class ForceEdgeWeight(nn.Module):
     def __init__(self):
@@ -332,7 +332,6 @@ class MultiHeadAttentionLayer(nn.Module):
     #     full_g.ndata['K_h'] = K_h.view(-1, self.num_heads, self.out_dim)
     #     full_g.ndata['V_h'] = V_h.view(-1, self.num_heads, self.out_dim)
     #     g.edata['proj_e'] = proj_e.view(-1, self.num_heads, 1)
-    #     ########################## norm coors for EquiScore ############### 
     #     full_g.ndata['coors'] = self.coor_norm(full_g.ndata['coors'])
 
     #     self.propagate_attention(g,full_g)
@@ -343,7 +342,7 @@ class MultiHeadAttentionLayer(nn.Module):
         
     #     return h_out, e_out, score_matrix
     
-class EquiScoreLayer(nn.Module):
+class InfoAttentionLayer(nn.Module):
     """
         Param: 
     """

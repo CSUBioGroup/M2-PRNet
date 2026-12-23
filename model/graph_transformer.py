@@ -4,7 +4,6 @@ import torch.nn.functional as F
 import math
 import numpy as np
 
-# from PNAGraph.utils.equiscore_utils import CoorsNorm
 class CoorsNorm(nn.Module):
     """
     Norm the coors

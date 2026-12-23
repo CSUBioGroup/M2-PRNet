@@ -3,10 +3,8 @@ from collections import defaultdict
 import lmdb
 from torch.utils.data import Dataset
 from torch.utils.data.sampler import Sampler
-import sys
 
 import tqdm
-sys.path.append("/public/home/qiang/jkwang/EquiScore-main")
 from utils.image_process import ImageProcessor
 import utils.utils as utils 
 import numpy as np

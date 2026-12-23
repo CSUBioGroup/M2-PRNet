@@ -15,8 +15,8 @@ from model.image_network import MultiViewConvNeXt, TrainableImageNetwork
 with edge features
 """
 import matplotlib.pyplot as plt
-from model.equiscore_layer import EquiScoreLayer
-from utils.equiscore_utils import MLPReadout
+from model.infoattention_layer import InfoAttentionLayer
+from utils.infoattention_utils import MLPReadout
 import torch.nn.init as init
 class conLoss(nn.Module):
     def __init__(self, batch_size, temperature=0.05, verbose=False):
@@ -100,7 +100,7 @@ class CrossAttention(nn.Module):
         output = self.out(attention_output)
 
         return output
-class EquiScore(nn.Module):
+class InfoAttention(nn.Module):
     def __init__(self, args, config):
         super().__init__()
         self.args = args
@@ -125,7 +125,7 @@ class EquiScore(nn.Module):
             self.linear_rel_pos =  nn.Linear(self.args.edge_dim, self.args.head_size) 
         if self.args.lap_pos_enc:
             self.embedding_lap_pos_enc = nn.Linear(self.args.pos_enc_dim, self.args.n_out_feature)
-        self.layers = nn.ModuleList([ EquiScoreLayer(self.args) \
+        self.layers = nn.ModuleList([ InfoAttentionLayer(self.args) \
                 for _ in range(self.args.n_graph_layer) ]) 
         # for layer in self.layers[:2]:
         #     for param in layer.parameters():

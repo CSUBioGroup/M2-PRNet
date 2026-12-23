@@ -533,7 +533,7 @@ def preprocess_item(item, args,adj,n1,n2):
     """
     edge_attr, edge_index, x  = item['edge_feat'], item['edge_index'], item['node_feat']
     N = x.size(0)
-    if args.model == 'EquiScore':
+    if args.model == 'InfoAttention':
         offset = 16 if args.FP else 10
         x = convert_to_single_emb(x,offset = offset)
     if x.min()< 0:
@@ -562,7 +562,7 @@ def preprocess_item_map(item, args, adj, n1, n2, ligand_mapping,pocket_mapping )
     
     # Model-specific adjustments
     offset = 16 if args.FP else 10
-    if args.model == 'EquiScore':
+    if args.model == 'InfoAttention':
         x = convert_to_single_emb(x, offset=offset)
         
     if x.min() < 0:

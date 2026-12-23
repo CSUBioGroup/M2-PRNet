@@ -34,7 +34,7 @@ from sklearn.metrics import recall_score,precision_score,precision_recall_curve
 from sklearn.metrics import confusion_matrix,f1_score
 from prefetch_generator import BackgroundGenerator
 from torch.utils.data import DataLoader
-from model.equiscore import conLoss
+from model.infoattention import conLoss
 
 class DataLoaderX(DataLoader):
     def __iter__(self):

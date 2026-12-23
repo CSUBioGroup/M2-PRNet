@@ -1,4 +1,4 @@
-# EquiScore Data Build Workflow
+# InfoAttention Data Build Workflow
 
 This is the cleaned one-command path for turning a protein-RNA/DNA PDB into model inputs.
 

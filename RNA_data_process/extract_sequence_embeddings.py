@@ -8,7 +8,7 @@ from pathlib import Path
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Extract protein/RNA sequence embeddings for EquiScore data building."
+        description="Extract protein/RNA sequence embeddings for InfoAttention data building."
     )
     parser.add_argument("--seqs-pkl", required=True, help="Pickle with {'name': {'prot': {}, 'rna': {}}}.")
     parser.add_argument("--out-pkl", required=True, help="Output embedding pickle.")

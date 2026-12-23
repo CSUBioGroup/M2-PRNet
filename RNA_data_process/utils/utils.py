@@ -19,7 +19,7 @@ from sklearn.metrics import recall_score,precision_score,precision_recall_curve
 from sklearn.metrics import confusion_matrix,f1_score
 from prefetch_generator import BackgroundGenerator
 from torch.utils.data import DataLoader
-from model.equiscore import conLoss
+from model.infoattention import conLoss
 class DataLoaderX(DataLoader):
     def __iter__(self):
         return BackgroundGenerator(super().__iter__())                            
@@ -476,7 +476,7 @@ def testAndPrint(model,loader,loss_fn,args,test_sampler):
             pred = model(g,full_g)
             loss = loss_fn(pred ,Y) 
             for k, p in zip(key, pred):
-                df.loc[df['Name'] == k, 'RNAEquiScore'] = p.item()
+                df.loc[df['Name'] == k, 'RNAInfoAttention'] = p.item()
             for k, p in zip(key, Y):
                 df.loc[df['Name'] == k, 'True'] = p.item()
             # 将key和pred成对填入DataFrame
@@ -507,7 +507,7 @@ def testAndPrint(model,loader,loss_fn,args,test_sampler):
         else:
             test_true = torch.concat(test_true, dim=0).cpu().numpy()
             test_pred = torch.concat(test_pred, dim=0).cpu().numpy()
-        # df.to_csv('sort_results_with_rna_equi_score.csv', index=False)
+        # df.to_csv('sort_results_with_rna_infoattention.csv', index=False)
         results_df.to_csv('VS_rank.csv', index=False)
     return test_losses,test_true,test_pred,keys
 def testAndPrint_m(model,loader,loss_fn,args,test_sampler):
@@ -540,7 +540,7 @@ def testAndPrint_m(model,loader,loss_fn,args,test_sampler):
                    pro_coords,rna_coords, prot_emb, rna_emb, neighbor_matrix_padded, prot_len, rna_len, mask)
             loss = loss_fn(pred ,Y) 
             for k, p in zip(key, pred):
-                df.loc[df['Name'] == k, 'RNAEquiScore'] = p.item()
+                df.loc[df['Name'] == k, 'RNAInfoAttention'] = p.item()
             for k, p in zip(key, Y):
                 df.loc[df['Name'] == k, 'True'] = p.item()
             # 将key和pred成对填入DataFrame
@@ -571,7 +571,7 @@ def testAndPrint_m(model,loader,loss_fn,args,test_sampler):
         else:
             test_true = torch.concat(test_true, dim=0).cpu().numpy()
             test_pred = torch.concat(test_pred, dim=0).cpu().numpy()
-        # df.to_csv('sort_results_with_rna_equi_score.csv', index=False)
+        # df.to_csv('sort_results_with_rna_infoattention.csv', index=False)
         results_df.to_csv('VS_rank.csv', index=False)
     return test_losses,test_true,test_pred,keys
 def testAndPrint_aff(model,loader,loss_fn,args,test_sampler):

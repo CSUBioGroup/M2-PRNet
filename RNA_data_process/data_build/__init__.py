@@ -1,4 +1,4 @@
-"""Utilities for building EquiScore model inputs from protein-RNA PDB files."""
+"""Utilities for building InfoAttention model inputs from protein-RNA PDB files."""
 
 from .pipeline import BuildConfig, BuildResult, build_from_pdb
 

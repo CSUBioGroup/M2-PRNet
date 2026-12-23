@@ -2,7 +2,7 @@ from collections import Counter
 import pickle
 import time
 import numpy as np
-from utils.equiscore_utils import LogScaler
+from utils.infoattention_utils import LogScaler
 import utils.utils as utils
 from utils.utils import *
 from utils.loss_utils import *
@@ -21,7 +21,7 @@ import argparse
 import time
 from torch.utils.data import DataLoader          
 from prefetch_generator import BackgroundGenerator
-from model.equiscore import EquiScore
+from model.infoattention import InfoAttention
 # from equiformer.nets.graph_attention_transformer import GraphAttentionTransformer_dgl
 from sklearn.metrics import mean_absolute_error, r2_score
 try:
@@ -380,7 +380,7 @@ def run(local_rank,args):
             print (f'Number of test data: {len(test_keys)}')
             print (f'Number of test data: {len(test_ground_true)}')
             if args.model == 'M2-PRNet':
-                model = EquiScore(args, config)
+                model = InfoAttention(args, config)
             elif args.model == 'IPA':
                 model = IPAAffinityModel()
             elif args.model == 'GVP':

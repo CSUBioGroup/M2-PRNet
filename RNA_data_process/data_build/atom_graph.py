@@ -9,7 +9,7 @@ from pathlib import Path
 class AtomGraphArgs:
     """Minimal args object needed by utils.dataset_utils graph helpers."""
 
-    model: str = "EquiScore"
+    model: str = "InfoAttention"
     pred_mode: str = "ligand"
     virtual_aromatic_atom: bool = True
     edge_bias: bool = True
@@ -44,7 +44,7 @@ def build_atom_graph(
     rna_pdb: str | Path,
     args: AtomGraphArgs | None = None,
 ):
-    """Build the atom-level DGL graph used by EquiScore."""
+    """Build the atom-level DGL graph used by InfoAttention."""
     import dgl
     import numpy as np
     import torch

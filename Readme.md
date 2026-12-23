@@ -78,3 +78,20 @@ python Train_PNA.py --sampler --share_weights --image_network --contrastive --da
 python Train_PNA.py --sampler --share_weights --image_network --contrastive --data_set MD_keys.csv --onlytest --image_dir data/PRA310/PRA310/MD1200
 ```
 
+## InfoAttention and checkpoint compatibility
+
+The graph attention code adapts parts of [EquiScore](https://github.com/Intelligent-Drug-Discovery-Lab/EquiScore).
+The local classes are now `model.infoattention.InfoAttention` and
+`model.infoattention_layer.InfoAttentionLayer`. The main model identifier remains
+`M2-PRNet`. The training CLI also accepts `--model InfoAttention`.
+
+The rename preserves the registered parameter names, shapes and order. Existing
+`checkpoint["model"]` state dictionaries can use the same configuration and
+five-fold paths. For a restart from a previous run, pass its original path to
+`--hot_start --save_model <path>`. Files saved by pickling a complete Python
+model still require the original import paths to export a state dictionary.
+
+The screening default is now `./data/test_results/InfoAttention_pred_for_tmp_pockets.csv`.
+The RNA preprocessing utilities use `RNAInfoAttention` for the prediction column
+and default to `./data/training_data/PDBscreen` for screening inputs. Scripts
+with custom paths can pass `--pred_save_path` and `--data_path` explicitly.
